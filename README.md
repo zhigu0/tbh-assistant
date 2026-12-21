@@ -6,6 +6,12 @@ TBH 游戏助手是一个运行在 Windows 上的 **Task Bar Hero** 辅助工具
 
 详细操作说明见 [使用说明](docs/USER_GUIDE.md)。
 
+## 下载与运行
+
+发布包在 [GitHub Releases](https://github.com/zhigu0/tbh-assistant/releases) 提供。下载便携版压缩包并**完整解压**后，以管理员身份运行压缩包内的主程序即可使用，不需要另外安装；不要把 exe 单独拖出，`data/`、`templates/` 等必须和主程序放在同一目录。
+
+发布包包含主程序、清理后的默认 `config.json`、`data/`、`templates/`、`docs/USER_GUIDE.md`、许可证和 `快速开始.txt`。默认配置按未购买 DLC 的账号设置；如已购买 DLC，请在界面中开启相应选项。默认不预置合成方案和自动制作方案，可在界面新建或导入旧版设置。
+
 ![启动使用须知](docs/images/startup-notice.png)
 
 ![设置页的备份与分享](docs/images/settings.png)
@@ -72,7 +78,7 @@ dist\tbh-assistant.exe
 - 识图模板 `templates/`；
 - 预编译的可执行文件。
 
-这些运行资源涉及游戏画面/图标和第三方资料；发布前需要单独确认素材来源和许可。可执行发布包及其运行资源（如果提供）会在 GitHub Releases 或单独的发布包中说明。
+预编译程序、默认配置和运行资源放在 GitHub Releases 的便携版发布包中。这些运行资源涉及游戏画面/图标和第三方资料，权利归各自权利人所有；发布前需要单独确认素材来源和许可。
 
 ## 移植旧版设置
 
