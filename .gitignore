@@ -1,0 +1,33 @@
+# Runtime/user data (kept outside the source repository for now)
+data/
+templates/
+config.json
+plans.json
+autocraftplans.json
+app_log.txt
+shots/
+cmd.txt
+cmd_result.txt
+游戏设置截图/
+
+# Local exports
+TBH助手设置_*.json
+TBH助手模板_*.zip
+TBH助手日志_*.txt
+
+# Build output and local tooling output
+dist/
+obj/
+bin/
+.vs/
+*.exe
+*.pdb
+*.rsp
+*.zip
+*.log
+
+# Backups and developer scratch files
+*.bak
+*.tmp*
+*.user
+scale_test/
