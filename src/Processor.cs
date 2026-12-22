@@ -1166,8 +1166,8 @@ public static class Processor
     {
         alt = false; hit = new MatchHit(); diag = "";
         double[] sc = new double[] { 0.95, 1.0, 1.05 };
-        MatchHit a = Matcher.Find(img, L(safeName), cube, sc, 4, 2);
-        MatchHit b = Matcher.Find(img, L(altName), cube, sc, 4, 2);
+        MatchHit a = FindBriefcaseHit(img, safeName, cube, sc);
+        MatchHit b = FindBriefcaseHit(img, altName, cube, sc);
         if (a.Score < 0.8 && b.Score < 0.8)
         {
             diag = "safe=" + a.Score.ToString("0.00") + " alt=" + b.Score.ToString("0.00");
@@ -1177,6 +1177,25 @@ public static class Processor
         hit = alt ? b : a;
         diag = (alt ? altName : safeName) + "=" + hit.Score.ToString("0.00");
         return true;
+    }
+
+    // 公文包按钮横向位置随模式变化，整块区域用 4 像素粗步长时容易先在别处命中低分假点。
+    // 先在底部按钮带内用 2 像素步长精确找，找不到再回退整块区域，避免漏掉真实按钮。
+    private static MatchHit FindBriefcaseHit(ColorImage img, string name, Rectangle cube, double[] sc)
+    {
+        MatchHit hit = Matcher.Find(img, L(name), BriefcaseSearchBand(cube), sc, 2, 2);
+        if (hit.Score >= 0.8) return hit;
+        MatchHit wide = Matcher.Find(img, L(name), cube, sc, 2, 2);
+        return wide.Score > hit.Score ? wide : hit;
+    }
+
+    private static Rectangle BriefcaseSearchBand(Rectangle cube)
+    {
+        int x0 = cube.Left + (int)(cube.Width * 0.22);
+        int x1 = cube.Left + (int)(cube.Width * 0.68);
+        int y0 = cube.Top + (int)(cube.Height * 0.82);
+        int y1 = cube.Top + (int)(cube.Height * 0.97);
+        return Rectangle.FromLTRB(x0, y0, x1, y1);
     }
 
     // 自动制作：把魔方公文包切换到“包含仓库物品”。只复用已验证的公文包识别与切换。
@@ -1231,8 +1250,8 @@ public static class Processor
         {
             ColorImage img = CaptureNeutral(client);
             double[] sc = new double[] { 0.95, 1.0, 1.05 };
-            MatchHit b1 = Matcher.Find(img, L("cube_briefcase_backpack.png"), cube, sc, 4, 2);
-            MatchHit b2 = Matcher.Find(img, L("cube_briefcase_warehouse.png"), cube, sc, 4, 2);
+            MatchHit b1 = FindBriefcaseHit(img, "cube_briefcase_backpack.png", cube, sc);
+            MatchHit b2 = FindBriefcaseHit(img, "cube_briefcase_warehouse.png", cube, sc);
             MatchHit b = b2.Score > b1.Score ? b2 : b1;
             if (b.Score < 0.8) { last = "briefcase anchor unknown"; Thread.Sleep(300); continue; }
             int lx = b.X + (int)Math.Round(58 * b.Scale);

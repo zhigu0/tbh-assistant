@@ -6,6 +6,8 @@ TBH 游戏助手是一个运行在 Windows 上的 **Task Bar Hero** 辅助工具
 
 详细操作说明见 [使用说明](docs/USER_GUIDE.md)。
 
+> **v132 公文包识别热修复**：v132 在腐蚀、炼金术、制作模式下无法正确识别魔方公文包状态。修复补丁已发布在 [v132 发布页](https://github.com/zhigu0/tbh-assistant/releases/tag/v132)；补丁只替换主程序，配置、方案、日志和模板不需要重新下载。尚未安装 v132 的用户请先安装 v132 完整包，再按发布页说明运行补丁。
+
 ## 下载与运行
 
 发布包在 [GitHub Releases](https://github.com/zhigu0/tbh-assistant/releases) 提供，包含两种形式：
